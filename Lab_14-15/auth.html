@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід та реєстрація - Електронний каталог меблів</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="auth.html" class="logo">Електронний каталог меблів</a>
+        </div>
+    </header>
+    <main class="container">
+        <div class="form-box">
+            <div class="tabs">
+                <button type="button" class="tab-btn active" onclick="switchAuthTab('loginForm', this)">Авторизація</button>
+                <button type="button" class="tab-btn" onclick="switchAuthTab('registerForm', this)">Реєстрація</button>
+            </div>
+            <form id="loginForm" action="login.php" method="post">
+                <h2>Вхід у систему</h2>
+                <div class="form-row">
+                    <label for="loginEmail">Електронна пошта (Email):</label>
+                    <input type="email" id="loginEmail" name="email" placeholder="user@example.com">
+                </div>
+                <div class="form-row">
+                    <label for="loginPassword">Пароль:</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Мінімум 6 символів">
+                </div>
+                <button type="submit" name="submit" class="btn">Увійти</button>
+            </form>
+            <form id="registerForm" action="register.php" method="post" style="display: none;">
+                <h2>Реєстрація користувача</h2>
+                <div class="form-row">
+                    <label for="regName">Ім'я та прізвище:</label>
+                    <input type="text" id="regName" name="name" placeholder="Петренко Олександр">
+                </div>
+                <div class="form-row">
+                    <label for="regEmail">Електронна пошта (Email):</label>
+                    <input type="email" id="regEmail" name="email" placeholder="user@example.com">
+                </div>
+                <div class="form-row">
+                    <label for="regPhone">Телефон:</label>
+                    <input type="tel" id="regPhone" name="phone" placeholder="+380XXXXXXXXX">
+                </div>
+                <div class="form-row">
+                    <label for="regPassword">Пароль:</label>
+                    <input type="password" id="regPassword" name="password" placeholder="Мінімум 6 символів">
+                </div>
+                <div class="form-row">
+                    <label for="regConfirm">Повторіть пароль:</label>
+                    <input type="password" id="regConfirm" name="confirm" placeholder="Повторіть пароль">
+                </div>
+                <button type="submit" name="submit" class="btn">Зареєструватися</button>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            Курсова робота з дисципліни "Web-програмування та web-дизайн" - Варіант 8
+        </div>
+    </footer>
+    <script>
+    function switchAuthTab(formId, btn) {
+        var loginForm = document.getElementById("loginForm");
+        var registerForm = document.getElementById("registerForm");
+        var tabButtons = document.querySelectorAll(".form-box .tab-btn");
+        for (var i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove("active");
+        }
+        btn.classList.add("active");
+        if (formId === "loginForm") {
+            loginForm.style.display = "block";
+            registerForm.style.display = "none";
+        } else {
+            loginForm.style.display = "none";
+            registerForm.style.display = "block";
+        }
+    }
+    </script>
+</body>
+</html>
